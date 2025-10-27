@@ -1,0 +1,266 @@
+### JSON Checklist for Edge AI Session Continuity (admin/dev)
+
+```json
+{
+  "title": "Edge AI Session Continuity - Admin/Dev Checklist",
+  "version": "1.0",
+  "generatedBy": "Copilot",
+  "date": "2025-10-26",
+  "purpose": "Validate configuration, telemetry, and policy controls required for robust AI-driven session resumption and secure intermodal sync",
+  "sections": [
+    {
+      "id": "identity_and_auth",
+      "title": "Identity and Authentication",
+      "items": [
+        {
+          "id": "auth-01",
+          "label": "Ensure Azure AD / Microsoft Account SSO is configured",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "auth-02",
+          "label": "Verify token refresh and expiry handling (refresh within secure context)",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "auth-03",
+          "label": "Enable MFA enforcement for high-privilege session rehydration",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "auth-04",
+          "label": "Record last-auth timestamp and provider metadata in auth snapshot",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "device_posture",
+      "title": "Device Posture and Identity Signals",
+      "items": [
+        {
+          "id": "device-01",
+          "label": "Capture device ID, TPM presence, OS build, and enrollment state",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "device-02",
+          "label": "Record machine SID or device GUID for server correlation",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "device-03",
+          "label": "Validate disk encryption and Defender/endpoint posture flags",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "network_and_context",
+      "title": "Network and Runtime Context",
+      "items": [
+        {
+          "id": "net-01",
+          "label": "Log IP, VPN state, and network classification (public/private)",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "net-02",
+          "label": "Record recent geolocation changes and suspicious network transitions",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "net-03",
+          "label": "Surface network anomalies in session resumption verdicts",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "storage_and_cookies",
+      "title": "Storage, Cookies and Local Session Markers",
+      "items": [
+        {
+          "id": "storage-01",
+          "label": "Audit cookie persistence settings (delete-on-exit, partitioning)",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "storage-02",
+          "label": "Record storage timestamps and partition metadata for rehydration",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "storage-03",
+          "label": "Enforce scoped rehydration: UI/context first, credentials after auth check",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "ai_context_and_semantic_memory",
+      "title": "AI Context and Semantic Memory",
+      "items": [
+        {
+          "id": "ai-01",
+          "label": "Store condensed conversation snapshots (prompt, summary, last intents)",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "ai-02",
+          "label": "Optionally encrypt semantic memory with per-profile keys",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "ai-03",
+          "label": "Apply policy controls to allow/deny AI memory sync to cloud",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "telemetry_and_logging",
+      "title": "Telemetry, Logging and Resumption Audits",
+      "items": [
+        {
+          "id": "log-01",
+          "label": "Emit ordered event timeline: navigation, auth, tab lifecycle, Copilot actions",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "log-02",
+          "label": "Record resumption verdicts and rejection reasons (fingerprint mismatch, expiry, policy)",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "log-03",
+          "label": "Retain logs with PII redaction and admin access controls",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "log-04",
+          "label": "Expose logs via Event Viewer, Defender, and Enterprise portal for diagnostics",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "policy_and_controls",
+      "title": "Enterprise Policy and Governance",
+      "items": [
+        {
+          "id": "policy-01",
+          "label": "Define policy for session rehydration granularity (UI-only vs full)",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "policy-02",
+          "label": "Enforce DLP rules and blocklist sensitive domains from semantic sync",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "policy-03",
+          "label": "Provide admin ability to remotely revoke/rescind persisted AI context",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "rehydration_and_conflict",
+      "title": "Rehydration Flow and Conflict Resolution",
+      "items": [
+        {
+          "id": "rehyd-01",
+          "label": "Implement two-phase rehydration: context then credentials",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "id": "rehyd-02",
+          "label": "Use CRDTs or operation logs for collaborative state to avoid races",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "rehyd-03",
+          "label": "Maintain last-consistent state ID and server-side TTL for snapshots",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "devtools_and_debugging",
+      "title": "Developer Tooling and Debugging Hooks",
+      "items": [
+        {
+          "id": "dev-01",
+          "label": "Enable session replay debug traces for Copilot and tab lifecycle",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "dev-02",
+          "label": "Provide cookie/localStorage audit hooks in DevTools",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "dev-03",
+          "label": "Expose resumption API traces and policy evaluation logs",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "resumption_verdict_schema": {
+    "verdictId": "string",
+    "timestamp": "ISO8601",
+    "deviceId": "string",
+    "profileId": "string",
+    "verdict": "allowed|deferred|rejected",
+    "reasons": [
+      "fingerprint_mismatch",
+      "token_expired",
+      "policy_restriction",
+      "network_anomaly",
+      "sensitive_domain_block"
+    ],
+    "actions": [
+      "prompt_reauth",
+      "rehydrate_ui_only",
+      "abort_rehydration",
+      "request_mfa"
+    ]
+  },
+  "notes": [
+    "Keep sensitive items encrypted with per-profile keys and consider admin escrow policies for enterprise recovery",
+    "Prefer scoped UI/context rehydration before restoring credentials to reduce attack surface",
+    "Record human-readable resumption reasons to aid admin diagnostics and user UX"
+  ]
+}
+```
