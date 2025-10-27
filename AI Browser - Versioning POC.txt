@@ -1,0 +1,25 @@
+AI Browser - Versioning POC (v0.2.0-guix)This directory outlines the "next version" of the AI Browser project, moving from a Python-only configuration (v0.1.0) to a full-stack GUI application.This structure demonstrates a multi-platform, polyglot repository where different technologies work together.File Structure Explained/
+|-- ai_config.json                 # (Existing) The JSON validation schema for AI policies.
+|-- chromium_ai_config.py          # (Existing) The Python "source of truth" for all browser settings.
+|
+|-- backend/
+|   |-- main.py                    # (New) A minimal Python (Flask) server that reads `chromium_ai_config.py` and serves it as a JSON API.
+|   |-- requirements.txt           # (New) Python dependencies (e.g., Flask).
+|
+|-- frontend/
+|   |-- package.json               # (New) Defines all React/JS dependencies (react, react-dom).
+|   |-- src/
+|       |-- App.jsx                # (New) The React component you asked for. This is the "core window nav overlay" UI.
+|       |-- index.css              # (New) Minimal CSS for the UI.
+|
+|-- services/
+|   |-- example.go                 # (New) Placeholder for a Go-based microservice, as requested.
+|
+|-- .gitignore                     # (New) A standard gitignore for a Python/React/Go project.
+|-- README.md                      # (This file)
+Workflow (Local Machine Test)This structure is designed for a "min load data variation output test" on your Windows 11 machine:Test Variation: You edit a value in chromium_ai_config.py (e.g., change restore_on_startup to "full").Run Backend: In one terminal, run the Python backend:pip install -r backend/requirements.txt
+python backend/main.py
+(This starts a server on http://127.0.0.1:5000)Run Frontend: In a second terminal, run the React frontend:cd frontend
+npm install
+npm start
+(This opens your browser to http://localhost:3000)Test Success: The React app loads, calls the Python API (/api/config), and displays the new "full" setting you just changed. This proves the "versioning" and data flow work.Optional Firebase ContinuityTo add Firebase:You would add your Firebase config to frontend/src/firebaseConfig.js.In frontend/src/App.jsx, you would import firestore and use it within a useEffect hook to read/write session data, achieving "Firebase studio continuity" for your AI agent's memory.
